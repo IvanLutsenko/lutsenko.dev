@@ -349,7 +349,8 @@
         }
 
         .toc a {
-            display: block;
+            display: flex;
+            flex-direction: column;
             background: var(--card-surface);
             border: 1px solid var(--card-border);
             border-radius: 12px;
@@ -372,12 +373,14 @@
         .toc-meta {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 0.3rem;
-            margin-top: 0.6rem;
+            margin-top: auto;
+            padding-top: 0.6rem;
         }
 
         .toc-meta .tag { font-size: 0.7rem; font-weight: 600; }
-        .toc a span[data-lang] { display: block; font-weight: 400; font-size: 0.85rem; color: #52616b; margin-top: 0.2rem; }
+        .toc a > span[data-lang] { display: block; font-weight: 400; font-size: 0.85rem; color: #52616b; margin-top: 0.2rem; }
 
         footer {
             background: var(--dark-green);
