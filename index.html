@@ -177,11 +177,9 @@
         .head a { font-family: var(--mono); font-size: 0.88rem; color: var(--leaf); white-space: nowrap; }
         .head a:hover { text-decoration: underline; }
 
-        /* Talks: the newest one large, the rest in a grid */
+        /* Talks: newest first, two columns */
         .talks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 28px; }
         .talk { display: flex; flex-direction: column; min-width: 0; }
-        .talk.first { grid-column: 1 / -1; flex-direction: row; gap: 36px; align-items: center; }
-        .talk.first .media { flex: 0 0 58%; }
         .video-wrapper { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--deep); }
         .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         .video-placeholder, .deck-cover { position: absolute; inset: 0; display: block; cursor: pointer; }
@@ -196,9 +194,7 @@
         .video-placeholder:hover .play-button, .video-placeholder:focus-visible .play-button { background: var(--leaf); transform: scale(1.08); }
         .talk-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
         .meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; }
-        .talk.first .meta { margin-top: 0; }
         h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; color: var(--green); margin: 6px 0 8px; }
-        .talk.first h3 { font-size: 1.9rem; }
         .talk-body p:not(.meta) { color: var(--muted); font-size: 0.95rem; }
         .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
         .link-btn {
@@ -271,10 +267,6 @@
             section { padding: 52px 0 56px; }
             .head { flex-direction: column; gap: 6px; }
             .talks { grid-template-columns: 1fr; gap: 40px; }
-            .talk.first { flex-direction: column; align-items: stretch; gap: 0; }
-            .talk.first .media { flex: none; }
-            .talk.first .meta { margin-top: 16px; }
-            .talk.first h3 { font-size: 1.4rem; }
             .term { padding: 20px 18px 22px; margin: 0 -8px; }
         }
     </style>
@@ -405,7 +397,7 @@
 
             <div class="talks">
                 <!-- Kolesa AI Meetup -->
-                <article class="talk first">
+                <article class="talk">
                     <div class="media">
                         <div class="video-wrapper">
                             <a class="deck-cover" href="res/kolesa-ai-meetup-2026/index.html" target="_blank" rel="noopener" aria-label="Open slides: Reading logs and MRs? What are agents for?" data-aria-en="Open slides: Reading logs and MRs? What are agents for?" data-aria-uk="Відкрити слайди: Читати логи й MR? А агенти навіщо?" data-aria-ru="Открыть слайды: Читать логи и MR? А агенты зачем?">
