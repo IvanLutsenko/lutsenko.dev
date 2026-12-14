@@ -400,9 +400,11 @@
                 <article class="talk">
                     <div class="media">
                         <div class="video-wrapper">
-                            <a class="deck-cover" href="res/kolesa-ai-meetup-2026/index.html" target="_blank" rel="noopener" aria-label="Open slides: Reading logs and MRs? What are agents for?" data-aria-en="Open slides: Reading logs and MRs? What are agents for?" data-aria-uk="Відкрити слайди: Читати логи й MR? А агенти навіщо?" data-aria-ru="Открыть слайды: Читать логи и MR? А агенты зачем?">
+                            <!-- The recording is a slice of the whole meetup stream: 33:53–1:15:30 -->
+                            <div class="video-placeholder" data-video-id="ahKm_cYfWz8" data-start="2033" data-end="4530" role="button" tabindex="0" aria-label="Play video: Reading logs and MRs? What are agents for?" data-aria-en="Play video: Reading logs and MRs? What are agents for?" data-aria-uk="Відтворити відео: Читати логи й MR? А агенти навіщо?" data-aria-ru="Воспроизвести видео: Читать логи и MR? А агенты зачем?">
                                 <img src="res/kolesa-ai-meetup-2026/cover.jpg" alt="">
-                            </a>
+                                <div class="play-button"><div class="play-icon"></div></div>
+                            </div>
                         </div>
                     </div>
                     <div class="talk-body">
@@ -421,6 +423,7 @@
                         </div>
                         <div class="links">
                             <a class="link-btn" href="res/kolesa-ai-meetup-2026/index.html" target="_blank" rel="noopener"><span data-lang="en" class="active">slides</span><span data-lang="uk">слайди</span><span data-lang="ru">слайды</span></a>
+                            <a class="link-btn" href="https://www.youtube.com/watch?v=ahKm_cYfWz8&amp;t=2033s" target="_blank" rel="noopener">YouTube ↗</a>
                         </div>
                     </div>
                 </article>
@@ -815,7 +818,10 @@
 
                 // Create iframe
                 const iframe = document.createElement('iframe');
-                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                // data-start/data-end cut a talk out of a longer stream (seconds)
+                const params = new URLSearchParams({ autoplay: '1' });
+                ['start', 'end'].forEach(k => { if (placeholder.dataset[k]) params.set(k, placeholder.dataset[k]); });
+                iframe.src = `https://www.youtube.com/embed/${videoId}?${params}`;
                 iframe.setAttribute('title', 'YouTube video player');
                 iframe.setAttribute('allowfullscreen', '');
                 iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
