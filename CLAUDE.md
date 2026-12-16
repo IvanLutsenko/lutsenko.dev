@@ -4,13 +4,13 @@
 
 ## Деплой и домен ⚠️ (главная пастка)
 
-- Боевой домен: **https://lutsenko.dev** (куплен в Cloudflare). Хостинг — **Netlify** в моём личном аккаунте, сайт `ivanlutsenko`, собирается из `master` этой репы; www→apex и http→https — 301 на стороне Netlify. Не GitHub Pages: 404 на сайте — страница Netlify «Page not found».
-- Старый домен **ivan.nullptr.party** обслуживает чужой Netlify-сайт (аккаунт друга). Он целиком уходит 301 на lutsenko.dev с сохранением пути через `_redirects` (старые QR и ссылки на `res/**` живут). Первое правило — исключение для `google30cbb34ab6d9dcc3.html` (подтверждение Search Console для старого хоста): его и правило 301 не удалять и не менять местами. Правила только для `https://` — держатся на том, что Netlify сам отдаёт http→https 301 (проверено 2026-12-11).
+- Боевой домен: **https://lutsenko.dev** (куплен в Cloudflare). Хостинг — **Cloudflare Workers** (static assets), Worker `lutsenko-dev`, с 2026-12-16; до этого был Netlify. Собирается Workers Builds из `master` этой репы по `wrangler.jsonc`; что не выкладывать — в `.assetsignore`. http→https — «Always Use HTTPS» зоны, www→apex — Redirect Rule в Cloudflare. `/plugins.html` отдаёт 307 на `/plugins` (так Cloudflare обрабатывает `.html`).
+- Старый домен **ivan.nullptr.party** обслуживает чужой Netlify-сайт (аккаунт друга). Он целиком уходит 301 на lutsenko.dev с сохранением пути через `_redirects` (старые QR и ссылки на `res/**` живут). Первое правило — исключение для `google30cbb34ab6d9dcc3.html` (подтверждение Search Console для старого хоста): его и правило 301 не удалять и не менять местами. Правила только для `https://` — держатся на том, что Netlify сам отдаёт http→https 301 (проверено 2026-12-11). Cloudflare такой `_redirects` (абсолютные URL) отвергает, поэтому команда деплоя в Workers Builds удаляет его перед `wrangler deploy`; в репе файл остаётся.
 - После переноса репы сайт друга не пересобирается и живёт последним деплоем: правки `_redirects` до ivan.nullptr.party **не доходят**. Менять его поведение — только через владельца того сайта.
 - Репозиторий: `github.com/IvanLutsenko/lutsenko.dev` (перенесён из `nullptr-party/IvanLutsenko.github.io`, GitHub редиректит старый адрес; локальная папка всё ещё `~/IvanLutsenko.github.io`). GitHub Pages не используется — адреса `*.github.io` сайт не отдают.
 - **Все абсолютные URL** (`og:image`, `og:url`, `twitter:image`, `canonical`, JSON-LD `url`/`image`) обязаны указывать на `https://lutsenko.dev`, иначе картинки/превью уходят через редирект или отдают 404 и в соцсетях не показываются.
-- `netlify.toml` и CNAME в репо нет — домены и деплой настроены в панели Netlify; в репе только `_redirects` для старого домена.
-- Деплой: push в `master` → Netlify подхватывает за 1–2 мин. Проверять изменения на lutsenko.dev.
+- Домены (lutsenko.dev, www) — custom domains Worker'а в `wrangler.jsonc`; DNS-записи для них Cloudflare ведёт сам.
+- Деплой: push в `master` → Workers Builds выкладывает за 1–2 мин (команда деплоя: `rm -f _redirects && npx wrangler deploy`). Проверять изменения на lutsenko.dev.
 - Telegram/соцсети агрессивно кешируют OG-превью. Принудительно обновить — прогнать ссылку через `@WebpageBot` в Telegram.
 
 ## Структура

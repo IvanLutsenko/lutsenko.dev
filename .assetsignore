@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+.agents
+scripts
+CLAUDE.md
+skills-lock.json
+wrangler.jsonc
+.assetsignore
+.gitignore
+# Netlify-only host rules for the old domain; that domain is served by another Netlify site
+_redirects
+.DS_Store

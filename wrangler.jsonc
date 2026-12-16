@@ -1,0 +1,11 @@
+{
+  // Static site on Cloudflare Workers static assets; pushed to master → Workers Builds deploys it.
+  "name": "lutsenko-dev",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "lutsenko.dev", "custom_domain": true },
+    { "pattern": "www.lutsenko.dev", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
