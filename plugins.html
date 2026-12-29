@@ -106,9 +106,11 @@
         nav a { text-decoration: none; }
         .nav-brand { color: var(--mint); white-space: nowrap; }
         .nav-brand span { color: rgba(253, 246, 227, 0.6); }
-        .nav-right { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 28px); }
-        .nav-right > a { white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
-        .nav-right > a:hover { opacity: 1; }
+        /* The same four links on every page; the current one is marked like the active language */
+        .nav-links { display: flex; gap: clamp(16px, 2.6vw, 28px); margin: 0 16px 0 auto; }
+        .nav-links a { white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+        .nav-links a[aria-current] { color: var(--amber); }
         .language-switcher { display: flex; gap: 2px; }
         .lang-btn {
             font: inherit; font-size: 0.8rem; color: inherit; background: none; border: 0; cursor: pointer;
@@ -252,11 +254,11 @@
 
         /* 768px at the default font size; em, so the header links fold earlier when the reader's font is larger */
         @media (max-width: 48em) {
-            html { scroll-padding-top: 68px; }
-            nav { gap: 0.6rem; padding: 0 16px; }
-            /* Both are reachable from the hero and the content, so the nav keeps one row
-               at any translation length */
-            .nav-right > a { display: none; }
+            html { scroll-padding-top: 6.75rem; }
+            nav { flex-wrap: wrap; gap: 0 0.6rem; padding: 4px 16px 0; }
+            /* Phones: the menu takes a second row */
+            .nav-links { order: 1; flex: 0 0 100%; flex-wrap: wrap; gap: 0 clamp(10px, 5vw - 6px, 24px); margin: 0; font-size: 0.82rem; }
+            .nav-links a { padding: 10px 0 13px; }
             .hero-inner { padding: 36px 1.2rem 52px; }
             section { padding: 48px 1.2rem 52px; }
             .plugin { padding: 1.3rem; }
@@ -265,8 +267,8 @@
             #install pre, #contributing pre { white-space: pre-wrap; overflow-wrap: anywhere; }
         }
 
-        /* Narrow phones: the brand plus three 44px language buttons no longer fit with the suffix */
-        @media (max-width: 400px) {
+        /* The brand suffix repeats the current menu item, so it goes first when space is short */
+        @media (max-width: 60em) {
             .nav-brand span { display: none; }
         }
 
@@ -279,28 +281,16 @@
 <body>
     <nav>
         <a href="/" class="nav-brand">~/ivan-lutsenko<span>/plugins</span></a>
-        <div class="nav-right">
-            <a href="#install">
-                <span data-lang="en" class="active">Install</span>
-                <span data-lang="uk">Встановлення</span>
-                <span data-lang="ru">Установка</span>
-            </a>
-            <a href="#plugins">
-                <span data-lang="en" class="active">Plugins</span>
-                <span data-lang="uk">Плагіни</span>
-                <span data-lang="ru">Плагины</span>
-            </a>
-            <a href="side-projects.html">
-                <span data-lang="en" class="active">Side projects</span>
-                <span data-lang="uk">Саморобки</span>
-                <span data-lang="ru">Поделки</span>
-            </a>
-            <a href="https://github.com/IvanLutsenko/awac-ai-agent-plugins" target="_blank" rel="noopener">GitHub</a>
-            <div class="language-switcher">
-                <button class="lang-btn active" data-lang-switch="en" aria-pressed="true" aria-label="Switch language to English">EN</button>
-                <button class="lang-btn" data-lang-switch="uk" aria-pressed="false" aria-label="Switch language to Ukrainian">UK</button>
-                <button class="lang-btn" data-lang-switch="ru" aria-pressed="false" aria-label="Switch language to Russian">RU</button>
-            </div>
+        <div class="nav-links">
+            <a href="/#videos"><span data-lang="en" class="active">talks</span><span data-lang="uk">доповіді</span><span data-lang="ru">доклады</span></a>
+            <a href="plugins.html" aria-current="page"><span data-lang="en" class="active">plugins</span><span data-lang="uk">плагіни</span><span data-lang="ru">плагины</span></a>
+            <a href="side-projects.html"><span data-lang="en" class="active">side projects</span><span data-lang="uk">саморобки</span><span data-lang="ru">поделки</span></a>
+            <a href="/#contact"><span data-lang="en" class="active">contact</span><span data-lang="uk">контакти</span><span data-lang="ru">контакты</span></a>
+        </div>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang-switch="en" aria-pressed="true" aria-label="Switch language to English">EN</button>
+            <button class="lang-btn" data-lang-switch="uk" aria-pressed="false" aria-label="Switch language to Ukrainian">UK</button>
+            <button class="lang-btn" data-lang-switch="ru" aria-pressed="false" aria-label="Switch language to Russian">RU</button>
         </div>
     </nav>
 
@@ -1144,9 +1134,9 @@ $ <span class="k">git config</span> core.hooksPath .githooks</pre>
     </main>
 
     <footer>
-        <p data-lang="en" class="active">&copy; 2026 Ivan Lutsenko · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">side projects</a></p>
-        <p data-lang="uk">&copy; 2026 Іван Луценко · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">саморобки</a></p>
-        <p data-lang="ru">&copy; 2026 Иван Луценко · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">поделки</a></p>
+        <p data-lang="en" class="active">&copy; 2026 Ivan Lutsenko · MIT · <a href="/">lutsenko.dev</a></p>
+        <p data-lang="uk">&copy; 2026 Іван Луценко · MIT · <a href="/">lutsenko.dev</a></p>
+        <p data-lang="ru">&copy; 2026 Иван Луценко · MIT · <a href="/">lutsenko.dev</a></p>
     </footer>
 
     <script>

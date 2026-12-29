@@ -12,14 +12,14 @@
             document.documentElement.dataset.lang = ['en', 'uk', 'ru'].indexOf(l) < 0 ? 'en' : l;
         })();
     </script>
-    <meta name="description" content="Side projects of Ivan Lutsenko: mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
-    <meta name="keywords" content="Herdr mods, herdr plugin, Matter lamp, Discord random picker, Android kiosk, device owner, Ivan Lutsenko">
+    <meta name="description" content="Side projects of Ivan Lutsenko: mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
+    <meta name="keywords" content="Herdr mods, herdr plugin, Matter lamp, Discord random picker, Ivan Lutsenko">
     <meta name="author" content="Ivan Lutsenko">
     <link rel="canonical" href="https://lutsenko.dev/side-projects">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Side projects — Ivan Lutsenko">
-    <meta property="og:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
+    <meta property="og:description" content="Mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lutsenko.dev/side-projects">
     <meta property="og:image" content="https://lutsenko.dev/res/1000094492.jpg">
@@ -29,7 +29,7 @@
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Side projects — Ivan Lutsenko">
-    <meta name="twitter:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
+    <meta name="twitter:description" content="Mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
     <meta name="twitter:image" content="https://lutsenko.dev/res/1000094492.jpg">
 
     <title>Side projects — Ivan Lutsenko</title>
@@ -106,9 +106,11 @@
         nav a { text-decoration: none; }
         .nav-brand { color: var(--mint); white-space: nowrap; }
         .nav-brand span { color: rgba(253, 246, 227, 0.6); }
-        .nav-right { display: flex; align-items: center; gap: 28px; }
-        .nav-right > a { opacity: 0.72; transition: opacity 0.2s; }
-        .nav-right > a:hover { opacity: 1; }
+        /* The same four links on every page; the current one is marked like the active language */
+        .nav-links { display: flex; gap: clamp(16px, 2.6vw, 28px); margin: 0 16px 0 auto; }
+        .nav-links a { white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+        .nav-links a[aria-current] { color: var(--amber); }
         .language-switcher { display: flex; gap: 2px; }
         .lang-btn {
             font: inherit; font-size: 0.8rem; color: inherit; background: none; border: 0; cursor: pointer;
@@ -247,11 +249,11 @@
         footer a { color: var(--mint); }
 
         @media (max-width: 48em) {
-            html { scroll-padding-top: 68px; }
-            nav { gap: 0.6rem; padding: 0 16px; }
-            /* Both are reachable from the hero and the content, so the nav keeps one row
-               at any translation length */
-            .nav-right > a { display: none; }
+            html { scroll-padding-top: 6.75rem; }
+            nav { flex-wrap: wrap; gap: 0 0.6rem; padding: 4px 16px 0; }
+            /* Phones: the menu takes a second row */
+            .nav-links { order: 1; flex: 0 0 100%; flex-wrap: wrap; gap: 0 clamp(10px, 5vw - 6px, 24px); margin: 0; font-size: 0.82rem; }
+            .nav-links a { padding: 10px 0 13px; }
             .hero-inner { padding: 36px 1.2rem 52px; }
             section { padding: 48px 1.2rem 52px; }
             .project { padding: 1.3rem; }
@@ -260,9 +262,8 @@
             .project pre { white-space: pre-wrap; overflow-wrap: anywhere; }
         }
 
-        /* Narrow phones: the brand plus three 44px language buttons no longer fit with the suffix;
-           em, so the limit grows with the reader's font size */
-        @media (max-width: 26em) {
+        /* The brand suffix repeats the current menu item, so it goes first when space is short */
+        @media (max-width: 60em) {
             .nav-brand span { display: none; }
         }
 
@@ -275,19 +276,16 @@
 <body>
     <nav>
         <a href="/" class="nav-brand">~/ivan-lutsenko<span>/side-projects</span></a>
-        <div class="nav-right">
-            <a href="#herdr">Herdr</a>
-            <a href="plugins.html">
-                <span data-lang="en" class="active">Plugins</span>
-                <span data-lang="uk">Плагіни</span>
-                <span data-lang="ru">Плагины</span>
-            </a>
-            <a href="https://github.com/IvanLutsenko" target="_blank" rel="noopener">GitHub</a>
-            <div class="language-switcher">
-                <button class="lang-btn active" data-lang-switch="en" aria-pressed="true" aria-label="Switch language to English">EN</button>
-                <button class="lang-btn" data-lang-switch="uk" aria-pressed="false" aria-label="Switch language to Ukrainian">UK</button>
-                <button class="lang-btn" data-lang-switch="ru" aria-pressed="false" aria-label="Switch language to Russian">RU</button>
-            </div>
+        <div class="nav-links">
+            <a href="/#videos"><span data-lang="en" class="active">talks</span><span data-lang="uk">доповіді</span><span data-lang="ru">доклады</span></a>
+            <a href="plugins.html"><span data-lang="en" class="active">plugins</span><span data-lang="uk">плагіни</span><span data-lang="ru">плагины</span></a>
+            <a href="side-projects.html" aria-current="page"><span data-lang="en" class="active">side projects</span><span data-lang="uk">саморобки</span><span data-lang="ru">поделки</span></a>
+            <a href="/#contact"><span data-lang="en" class="active">contact</span><span data-lang="uk">контакти</span><span data-lang="ru">контакты</span></a>
+        </div>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang-switch="en" aria-pressed="true" aria-label="Switch language to English">EN</button>
+            <button class="lang-btn" data-lang-switch="uk" aria-pressed="false" aria-label="Switch language to Ukrainian">UK</button>
+            <button class="lang-btn" data-lang-switch="ru" aria-pressed="false" aria-label="Switch language to Russian">RU</button>
         </div>
     </nav>
 
@@ -296,9 +294,9 @@
         <p class="cmd" aria-hidden="true"><b>ls ~/side-projects</b></p>
         <h1><span data-lang="en" class="active">Side projects</span><span data-lang="uk">Саморобки</span><span data-lang="ru">Поделки</span></h1>
 
-        <p data-lang="en" class="active">Things I build outside work — for the tools I use every day, for meetups and for home: mods for the Herdr agent app, a desk lamp that shows what my agents are up to, a Discord bot that picks the next speaker and a kiosk for a child's phone.</p>
-        <p data-lang="uk">Те, що я роблю поза роботою — для інструментів, якими користуюсь щодня, для мітапів і для дому: моди для агентського застосунку Herdr, лампа на столі, що показує, чим зайняті мої агенти, Discord-бот, який обирає наступного доповідача, і кіоск для дитячого телефона.</p>
-        <p data-lang="ru">То, что я делаю вне работы — для инструментов, которыми пользуюсь каждый день, для митапов и для дома: моды для агентского приложения Herdr, лампа на столе, которая показывает, чем заняты мои агенты, Discord-бот, который выбирает следующего докладчика, и киоск для детского телефона.</p>
+        <p data-lang="en" class="active">Things I build outside work — for the tools I use every day and for meetups: mods for the Herdr agent app, a desk lamp that shows what my agents are up to and a Discord bot that picks the next speaker.</p>
+        <p data-lang="uk">Те, що я роблю поза роботою — для інструментів, якими користуюсь щодня, і для мітапів: моди для агентського застосунку Herdr, лампа на столі, що показує, чим зайняті мої агенти, і Discord-бот, який обирає наступного доповідача.</p>
+        <p data-lang="ru">То, что я делаю вне работы — для инструментов, которыми пользуюсь каждый день, и для митапов: моды для агентского приложения Herdr, лампа на столе, которая показывает, чем заняты мои агенты, и Discord-бот, который выбирает следующего докладчика.</p>
 
         <p class="cta">
             <a class="btn" href="#herdr">
@@ -402,11 +400,11 @@
         </article>
     </section>
 
-    <section class="band" id="meetups-and-home">
+    <section class="band" id="other">
         <div class="band-inner">
-        <h2 data-lang="en" class="active">For meetups and home</h2>
-        <h2 data-lang="uk">Для мітапів і дому</h2>
-        <h2 data-lang="ru">Для митапов и дома</h2>
+        <h2 data-lang="en" class="active">Other</h2>
+        <h2 data-lang="uk">Інше</h2>
+        <h2 data-lang="ru">Прочее</h2>
 
         <!-- Discord randomizer -->
         <article class="project" id="discord-randomizer">
@@ -424,30 +422,6 @@
                 <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot#как-поднять-своего-бота" target="_blank" rel="noopener"><span data-lang="en" class="active">Run your own ↗</span><span data-lang="uk">Запустити свого ↗</span><span data-lang="ru">Запустить своего ↗</span></a>
                 <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot" target="_blank" rel="noopener">GitHub ↗</a>
             </p>
-        </article>
-
-        <!-- KidKiosk -->
-        <article class="project" id="kidkiosk">
-            <div class="project-head">
-                <h3>KidKiosk</h3>
-                <span class="tag tag-beta active" data-lang="en">Home build</span>
-                <span class="tag tag-beta" data-lang="uk">Домашня збірка</span>
-                <span class="tag tag-beta" data-lang="ru">Домашняя сборка</span>
-                <span class="tag tag-target">Android 9 · Kotlin</span>
-            </div>
-            <p class="project-desc active" data-lang="en">Turns a Hisense A6 into a child's phone: KidKiosk becomes the device owner and the home screen, and only the allowed apps are left. The list lives in a policy.json file, so I can change it without a new build.</p>
-            <p class="project-desc" data-lang="uk">Робить із Hisense A6 дитячий телефон: KidKiosk стає власником пристрою (device owner) і домашнім екраном, а із застосунків лишаються тільки дозволені. Їхній список лежить у файлі policy.json, тож змінити його можна без нової збірки.</p>
-            <p class="project-desc" data-lang="ru">Делает из Hisense A6 детский телефон: KidKiosk становится владельцем устройства (device owner) и домашним экраном, а из приложений остаются только разрешённые. Их список лежит в файле policy.json, так что менять его можно без новой сборки.</p>
-            <ul>
-                <li><span data-lang="en" class="active">Screen time comes in portions, say 30 minutes per three hours, with a warning five minutes before the end. The reader doesn't count, and a call isn't cut off.</span><span data-lang="uk">Екранний час порціями, наприклад 30 хвилин на три години, за п'ять хвилин до кінця — попередження. Читалка в ліміт не входить, а дзвінок не обривається.</span><span data-lang="ru">Экранное время порциями, например 30 минут на три часа, за пять минут до конца — предупреждение. Читалка в лимит не входит, а звонок не обрывается.</span></li>
-                <li><span data-lang="en" class="active">Quiet hours: every tile goes to sleep for the night.</span><span data-lang="uk">Тихі години: на ніч засинають усі плитки.</span><span data-lang="ru">Тихие часы: на ночь засыпают все плитки.</span></li>
-                <li><span data-lang="en" class="active">I change the settings through a Telegram bot; the phone picks them up once a day and checks the signature.</span><span data-lang="uk">Налаштування змінюю через Telegram-бота, телефон забирає їх раз на добу й перевіряє підпис.</span><span data-lang="ru">Настройки меняю через Telegram-бота, телефон забирает их раз в сутки и проверяет подпись.</span></li>
-                <li><span data-lang="en" class="active">Books and new versions of the app itself also arrive over the air, from the home server.</span><span data-lang="uk">Книжки й нові версії самого застосунку теж приходять по повітрю, з домашнього сервера.</span><span data-lang="ru">Книги и новые версии самого приложения тоже приезжают по воздуху, с домашнего сервера.</span></li>
-            </ul>
-            <img class="shot" src="res/side-projects/kidkiosk.webp" width="1400" height="860" alt="KidKiosk home screen mockup: app tiles with the time left, and the same screen during a break" loading="lazy">
-            <p class="note active" data-lang="en">Built for one child's phone, so the code is closed and the picture is a mockup.</p>
-            <p class="note" data-lang="uk">Зроблено під один дитячий телефон, тому код закритий, а на картинці макет.</p>
-            <p class="note" data-lang="ru">Сделано под один детский телефон, поэтому код закрыт, а на картинке макет.</p>
         </article>
         </div>
     </section>
