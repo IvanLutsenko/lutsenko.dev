@@ -17,6 +17,7 @@
 
 - `index.html` — вся главная страница: разметка + CSS (`<style>`) + JS (`<script>`) инлайном. Внешних css/js нет, билда нет — правится напрямую.
 - `plugins.html` — подстраница про маркетплейс `awac-ai-agent-plugins`, устроена так же (инлайн CSS/JS, три языка).
+- `side-projects.html` — подстраница «Поделки», устроена так же; картинки в `res/side-projects/`. KidKiosk — телефон ребёнка: без имени, фото, аккаунтов и адресов, картинка — макет.
 - `res/` — ассеты: картинки, PDF, шрифты и **самодостаточные презентации** (`ci-cd-lovestory*.html`, `crashlytics-talk.html`, `beetech-2026-pitch.html`) — каждая отдельный HTML-файл.
 - В корне — favicon-набор, `site.webmanifest`.
 

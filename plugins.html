@@ -106,8 +106,8 @@
         nav a { text-decoration: none; }
         .nav-brand { color: var(--mint); white-space: nowrap; }
         .nav-brand span { color: rgba(253, 246, 227, 0.6); }
-        .nav-right { display: flex; align-items: center; gap: 28px; }
-        .nav-right > a { opacity: 0.72; transition: opacity 0.2s; }
+        .nav-right { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 28px); }
+        .nav-right > a { white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
         .nav-right > a:hover { opacity: 1; }
         .language-switcher { display: flex; gap: 2px; }
         .lang-btn {
@@ -250,7 +250,8 @@
         footer { background: var(--green); color: rgba(253, 246, 227, 0.7); font-family: var(--mono); font-size: 0.82rem; padding: 28px 2rem; text-align: center; }
         footer a { color: var(--mint); }
 
-        @media (max-width: 768px) {
+        /* 768px at the default font size; em, so the header links fold earlier when the reader's font is larger */
+        @media (max-width: 48em) {
             html { scroll-padding-top: 68px; }
             nav { gap: 0.6rem; padding: 0 16px; }
             /* Both are reachable from the hero and the content, so the nav keeps one row
@@ -288,6 +289,11 @@
                 <span data-lang="en" class="active">Plugins</span>
                 <span data-lang="uk">Плагіни</span>
                 <span data-lang="ru">Плагины</span>
+            </a>
+            <a href="side-projects.html">
+                <span data-lang="en" class="active">Side projects</span>
+                <span data-lang="uk">Саморобки</span>
+                <span data-lang="ru">Поделки</span>
             </a>
             <a href="https://github.com/IvanLutsenko/awac-ai-agent-plugins" target="_blank" rel="noopener">GitHub</a>
             <div class="language-switcher">
@@ -378,7 +384,7 @@
                     <span class="tag tag-stable active" data-lang="en">Production</span>
                     <span class="tag tag-stable" data-lang="uk">Продакшн</span>
                     <span class="tag tag-stable" data-lang="ru">Продакшн</span>
-                    <span class="tag tag-ver" data-plugin="combined-review">v1.27.0</span>
+                    <span class="tag tag-ver" data-plugin="combined-review">v1.29.0</span>
                     <span class="tag tag-target active" data-plugin="combined-review" data-lang="en">Claude Code + Codex</span>
                     <span class="tag tag-target" data-plugin="combined-review" data-lang="uk">Claude Code + Codex</span>
                     <span class="tag tag-target" data-plugin="combined-review" data-lang="ru">Claude Code + Codex</span>
@@ -656,7 +662,7 @@ Fix         : cancel the collection job in onDestroyView (patch below)</pre>
                 <span class="tag tag-stable active" data-lang="en">Production</span>
                 <span class="tag tag-stable" data-lang="uk">Продакшн</span>
                 <span class="tag tag-stable" data-lang="ru">Продакшн</span>
-                <span class="tag tag-ver" data-plugin="combined-review">v1.27.0</span>
+                <span class="tag tag-ver" data-plugin="combined-review">v1.29.0</span>
                 <span class="tag tag-target active" data-plugin="combined-review" data-lang="en">Claude Code + Codex</span>
                 <span class="tag tag-target" data-plugin="combined-review" data-lang="uk">Claude Code + Codex</span>
                 <span class="tag tag-target" data-plugin="combined-review" data-lang="ru">Claude Code + Codex</span>
@@ -1138,9 +1144,9 @@ $ <span class="k">git config</span> core.hooksPath .githooks</pre>
     </main>
 
     <footer>
-        <p data-lang="en" class="active">&copy; 2026 Ivan Lutsenko · MIT · <a href="/">lutsenko.dev</a></p>
-        <p data-lang="uk">&copy; 2026 Іван Луценко · MIT · <a href="/">lutsenko.dev</a></p>
-        <p data-lang="ru">&copy; 2026 Иван Луценко · MIT · <a href="/">lutsenko.dev</a></p>
+        <p data-lang="en" class="active">&copy; 2026 Ivan Lutsenko · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">side projects</a></p>
+        <p data-lang="uk">&copy; 2026 Іван Луценко · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">саморобки</a></p>
+        <p data-lang="ru">&copy; 2026 Иван Луценко · MIT · <a href="/">lutsenko.dev</a> · <a href="side-projects.html">поделки</a></p>
     </footer>
 
     <script>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Stamp the language before first paint: no flash of English, and an unknown
+        // stored value can no longer hide every [data-lang] block on the page.
+        (function () {
+            var l = null;
+            try { l = localStorage.getItem('preferredLanguage'); } catch (e) {} // site data blocked: default language
+            document.documentElement.dataset.lang = ['en', 'uk', 'ru'].indexOf(l) < 0 ? 'en' : l;
+        })();
+    </script>
+    <meta name="description" content="Side projects of Ivan Lutsenko: mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
+    <meta name="keywords" content="Herdr mods, herdr plugin, Matter lamp, Discord random picker, Android kiosk, device owner, Ivan Lutsenko">
+    <meta name="author" content="Ivan Lutsenko">
+    <link rel="canonical" href="https://lutsenko.dev/side-projects">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Side projects — Ivan Lutsenko">
+    <meta property="og:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lutsenko.dev/side-projects">
+    <meta property="og:image" content="https://lutsenko.dev/res/1000094492.jpg">
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="640">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Side projects — Ivan Lutsenko">
+    <meta name="twitter:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a kiosk for a child's phone.">
+    <meta name="twitter:image" content="https://lutsenko.dev/res/1000094492.jpg">
+
+    <title>Side projects — Ivan Lutsenko</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0d3b2e">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Same tokens and devices as plugins.html: cream page, green bands, mono prompt lines */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #0d3b2e;
+            --green-2: #14503e;
+            --deep: #0a2a21;
+            --leaf: #2d7a5f;
+            --cream: #fdf6e3;
+            --band: #f4ecd6;
+            --ink: #22302b;
+            --muted: #5d6b65;
+            --mint: #9fd3bd;
+            --amber: #e0bb74;
+            --line: rgba(13, 59, 46, 0.14);
+            --line-dark: rgba(253, 246, 227, 0.12);
+            --card: rgba(255, 255, 255, 0.45);
+            --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+            --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+        body {
+            font-family: Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--cream);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+
+        /* Language visibility: html[data-lang] is stamped by the head script */
+        html[data-lang="en"] [data-lang]:not([data-lang="en"]),
+        html[data-lang="uk"] [data-lang]:not([data-lang="uk"]),
+        html[data-lang="ru"] [data-lang]:not([data-lang="ru"]) { display: none !important; }
+        html:not([data-lang]) [data-lang]:not(.active) { display: none; }
+
+        :focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; border-radius: 4px; }
+        nav :focus-visible, header.hero :focus-visible, footer :focus-visible { outline-color: var(--cream); }
+
+        /* Prompt line, as on the home page */
+        .cmd { font-family: var(--mono); font-size: 0.88rem; display: flex; gap: 0.6em; color: rgba(253, 246, 227, 0.6); }
+        .cmd::before { content: "$"; color: var(--mint); }
+        .cmd b { font-weight: 500; color: var(--cream); }
+
+        /* Navigation */
+        nav {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--green); color: var(--cream);
+            border-bottom: 1px solid var(--line-dark);
+            font-family: var(--mono); font-size: 0.88rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+            min-height: 60px; padding: 0 max(24px, calc((100% - 1120px) / 2 + 24px));
+        }
+        nav a { text-decoration: none; }
+        .nav-brand { color: var(--mint); white-space: nowrap; }
+        .nav-brand span { color: rgba(253, 246, 227, 0.6); }
+        .nav-right { display: flex; align-items: center; gap: 28px; }
+        .nav-right > a { opacity: 0.72; transition: opacity 0.2s; }
+        .nav-right > a:hover { opacity: 1; }
+        .language-switcher { display: flex; gap: 2px; }
+        .lang-btn {
+            font: inherit; font-size: 0.8rem; color: inherit; background: none; border: 0; cursor: pointer;
+            min-width: 44px; min-height: 44px; opacity: 0.6; transition: opacity 0.2s; text-transform: lowercase;
+        }
+        .lang-btn:hover { opacity: 1; }
+        .lang-btn.active { opacity: 1; color: var(--amber); }
+        .lang-btn.active::before { content: "["; opacity: 0.6; }
+        .lang-btn.active::after { content: "]"; opacity: 0.6; }
+
+        /* First screen */
+        header.hero { background: var(--green); color: var(--cream); position: relative; overflow: hidden; }
+        header.hero::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(253, 246, 227, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(253, 246, 227, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+            mask-image: linear-gradient(to bottom, #000, transparent 85%);
+        }
+        .hero-inner { max-width: 1000px; margin: 0 auto; padding: 64px 2rem 80px; position: relative; z-index: 1; }
+        .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 18px 0 20px; }
+        .hero p { max-width: 40em; font-size: 1.1rem; color: rgba(253, 246, 227, 0.84); margin-bottom: 24px; }
+        .hero p.cta { margin: 0; }
+        .hero-badges { display: flex; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 30px; font-family: var(--mono); font-size: 0.82rem; }
+        .hero-badges span { border: 1px solid rgba(253, 246, 227, 0.25); border-radius: 6px; padding: 4px 10px; color: var(--mint); }
+
+        .btn {
+            display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+            text-decoration: none; background: var(--cream); color: var(--green); margin: 0 8px 8px 0;
+            transition: transform 0.2s, background 0.2s, color 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: var(--cream); border: 1px solid rgba(253, 246, 227, 0.35); }
+        .btn-ghost:hover { background: rgba(253, 246, 227, 0.08); }
+        .btn-outline { background: transparent; color: var(--green); border: 1px solid var(--line); }
+        .btn-outline:hover, .band .btn:not(.btn-outline):hover { background: var(--green); color: var(--cream); }
+        .band .btn:not(.btn-outline) { background: var(--green); color: var(--cream); }
+
+        /* Layout */
+        section { padding: 72px 2rem 80px; max-width: 1000px; margin: 0 auto; }
+        section.band { background: var(--band); max-width: none; }
+        /* 936px = 1000px section max-width minus its 2rem side padding, so band and
+           non-band sections start on the same x */
+        .band-inner { max-width: 936px; margin: 0 auto; }
+
+        h2 {
+            font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; color: var(--green);
+            border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px;
+        }
+        .section-lead { color: var(--muted); margin-bottom: 2rem; max-width: 46em; }
+        .note { margin-top: 1rem; color: var(--muted); font-size: 0.92rem; max-width: 72ch; }
+
+
+        /* Code blocks: the terminal window of the home page */
+        pre {
+            margin: 1.2rem 0;
+            background: var(--deep);
+            color: var(--cream);
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            overflow-x: auto;
+            font-family: var(--mono);
+            font-size: 0.86rem;
+            line-height: 1.65;
+            box-shadow: 0 24px 60px -34px rgba(13, 59, 46, 0.6);
+        }
+        pre .c { color: rgba(253, 246, 227, 0.45); }   /* comment */
+        pre .p { color: var(--mint); }                 /* prompt sign */
+        pre .k { color: var(--amber); }                /* command */
+        pre .o { color: #9ec9ff; }                     /* agent / step */
+        pre .g { color: var(--mint); }                 /* success */
+
+        code.inline {
+            font-family: var(--mono);
+            font-size: 0.86em;
+            background: rgba(13, 59, 46, 0.07);
+            border-radius: 5px;
+            padding: 0.12em 0.4em;
+            overflow-wrap: anywhere; /* long paths must not widen the page on phones */
+        }
+
+        /* Plugin cards */
+        .project {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin-bottom: 1.4rem;
+        }
+        .project-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.7rem; margin-bottom: 0.8rem; }
+        .project-head h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.015em; color: var(--green); margin-right: 0.2rem; }
+
+        .tag {
+            display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+            font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+            border-radius: 6px; padding: 0.34rem 0.6rem; white-space: nowrap;
+        }
+        .tag-stable { background: #d9efe3; color: #1a5c47; }
+        .tag-beta { background: #f6e5bf; color: #7a5600; }
+        .tag-ver { background: rgba(13, 59, 46, 0.07); color: var(--muted); }
+        .tag-target { background: transparent; color: var(--leaf); border: 1px solid var(--line); }
+
+        .project-desc { margin-bottom: 1rem; }
+        /* Prose keeps a readable measure; <pre> stays full width */
+        .project-desc, .project p, .project li { max-width: 72ch; }
+        .project ul { margin: 0 0 0 1.1rem; }
+        .project li { margin-bottom: 0.35rem; }
+        .project li::marker { color: var(--leaf); }
+
+        .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-top: 1rem; }
+
+
+        .section-lead a { color: var(--leaf); }
+        .band .project { background: rgba(255, 255, 255, 0.55); }
+        .project:last-child { margin-bottom: 0; }
+
+        /* Links under a card */
+        .links { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 8px; }
+        .link-btn {
+            font-family: var(--mono); font-size: 0.85rem; text-decoration: none; color: var(--green);
+            border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.9rem;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .link-btn:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
+
+        /* Lamp colours */
+        .project ul.legend { list-style: none; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+        .legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+        .dot.red { background: #d84a3a; box-shadow: 0 0 8px #d84a3a; }
+        .dot.blue { background: #3d7fd8; box-shadow: 0 0 8px #3d7fd8; }
+        .dot.magenta { background: #c64ab8; box-shadow: 0 0 8px #c64ab8; }
+        .dot.green { background: #3aa86b; box-shadow: 0 0 8px #3aa86b; }
+
+        footer { background: var(--green); color: rgba(253, 246, 227, 0.7); font-family: var(--mono); font-size: 0.82rem; padding: 28px 2rem; text-align: center; }
+        footer a { color: var(--mint); }
+
+        @media (max-width: 48em) {
+            html { scroll-padding-top: 68px; }
+            nav { gap: 0.6rem; padding: 0 16px; }
+            /* Both are reachable from the hero and the content, so the nav keeps one row
+               at any translation length */
+            .nav-right > a { display: none; }
+            .hero-inner { padding: 36px 1.2rem 52px; }
+            section { padding: 48px 1.2rem 52px; }
+            .project { padding: 1.3rem; }
+            pre { margin-left: -0.4rem; margin-right: -0.4rem; }
+            /* Commands people copy must be readable whole; the aligned demos keep scrolling */
+            .project pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        }
+
+        /* Narrow phones: the brand plus three 44px language buttons no longer fit with the suffix;
+           em, so the limit grows with the reader's font size */
+        @media (max-width: 26em) {
+            .nav-brand span { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-brand">~/ivan-lutsenko<span>/side-projects</span></a>
+        <div class="nav-right">
+            <a href="#herdr">Herdr</a>
+            <a href="plugins.html">
+                <span data-lang="en" class="active">Plugins</span>
+                <span data-lang="uk">Плагіни</span>
+                <span data-lang="ru">Плагины</span>
+            </a>
+            <a href="https://github.com/IvanLutsenko" target="_blank" rel="noopener">GitHub</a>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang-switch="en" aria-pressed="true" aria-label="Switch language to English">EN</button>
+                <button class="lang-btn" data-lang-switch="uk" aria-pressed="false" aria-label="Switch language to Ukrainian">UK</button>
+                <button class="lang-btn" data-lang-switch="ru" aria-pressed="false" aria-label="Switch language to Russian">RU</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+        <p class="cmd" aria-hidden="true"><b>ls ~/side-projects</b></p>
+        <h1><span data-lang="en" class="active">Side projects</span><span data-lang="uk">Саморобки</span><span data-lang="ru">Поделки</span></h1>
+
+        <p data-lang="en" class="active">Things I build outside work — for the tools I use every day, for meetups and for home: mods for the Herdr agent app, a desk lamp that shows what my agents are up to, a Discord bot that picks the next speaker and a kiosk for a child's phone.</p>
+        <p data-lang="uk">Те, що я роблю поза роботою — для інструментів, якими користуюсь щодня, для мітапів і для дому: моди для агентського застосунку Herdr, лампа на столі, що показує, чим зайняті мої агенти, Discord-бот, який обирає наступного доповідача, і кіоск для дитячого телефона.</p>
+        <p data-lang="ru">То, что я делаю вне работы — для инструментов, которыми пользуюсь каждый день, для митапов и для дома: моды для агентского приложения Herdr, лампа на столе, которая показывает, чем заняты мои агенты, Discord-бот, который выбирает следующего докладчика, и киоск для детского телефона.</p>
+
+        <p class="cta">
+            <a class="btn" href="#herdr">
+                <span data-lang="en" class="active">See the projects</span>
+                <span data-lang="uk">До проєктів</span>
+                <span data-lang="ru">К проектам</span>
+            </a>
+            <a class="btn btn-ghost" href="plugins.html">
+                <span data-lang="en" class="active">AI agent plugins</span>
+                <span data-lang="uk">Плагіни для AI-агентів</span>
+                <span data-lang="ru">Плагины для AI-агентов</span>
+            </a>
+        </p>
+        </div>
+    </header>
+
+    <main>
+    <section id="herdr">
+        <h2 data-lang="en" class="active">Around Herdr</h2>
+        <h2 data-lang="uk">Навколо Herdr</h2>
+        <h2 data-lang="ru">Вокруг Herdr</h2>
+
+        <p class="section-lead active" data-lang="en"><a href="https://herdr.dev" target="_blank" rel="noopener">Herdr</a> runs coding agents side by side in one window. I test the app and bend it to how I work. To add a mod, give Herdr's agent the repository link: it reads the recipe and installs it.</p>
+        <p class="section-lead" data-lang="uk"><a href="https://herdr.dev" target="_blank" rel="noopener">Herdr</a> запускає кодингових агентів поруч в одному вікні. Я тестую застосунок і підлаштовую його під себе. Щоб додати мод, дайте агенту Herdr посилання на репозиторій: він прочитає рецепт і встановить його сам.</p>
+        <p class="section-lead" data-lang="ru"><a href="https://herdr.dev" target="_blank" rel="noopener">Herdr</a> запускает кодинговых агентов рядом в одном окне. Я тестирую приложение и подгоняю его под себя. Чтобы добавить мод, дайте агенту Herdr ссылку на репозиторий: он прочитает рецепт и установит его сам.</p>
+
+        <!-- berzerg -->
+        <article class="project" id="berzerg">
+            <div class="project-head">
+                <h3>berzerg</h3>
+                <span class="tag tag-stable active" data-lang="en">Works</span>
+                <span class="tag tag-stable" data-lang="uk">Працює</span>
+                <span class="tag tag-stable" data-lang="ru">Работает</span>
+                <span class="tag tag-target">Herdr v2</span>
+                <span class="tag tag-ver">Apache-2.0</span>
+            </div>
+            <p class="project-desc active" data-lang="en">A restrained skeuomorphic sidebar: recessed wells, panel lamps for agent status, provider limits as 270° dials. Gruvbox palette, light and dark. The limit dials also come as a separate mod for any sidebar.</p>
+            <p class="project-desc" data-lang="uk">Стримана скевоморфна бокова панель: заглиблені комірки, лампочки статусу агентів, ліміти провайдерів у вигляді циферблатів на 270°. Палітра Gruvbox, світла й темна. Циферблати лімітів є й окремим модом для будь-якої панелі.</p>
+            <p class="project-desc" data-lang="ru">Сдержанная скевоморфная боковая панель: утопленные ячейки, лампочки статуса агентов, лимиты провайдеров циферблатами на 270°. Палитра Gruvbox, светлая и тёмная. Циферблаты лимитов есть и отдельным модом для любой панели.</p>
+            <img class="shot" src="res/side-projects/berzerg.webp" width="1400" height="878" alt="Herdr with the berzerg sidebar: agents grouped by project, status lamps and limit dials" loading="lazy">
+            <p class="links"><a class="link-btn" href="https://github.com/IvanLutsenko/herdr2-berzerg" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article>
+
+        <!-- move-menu -->
+        <article class="project" id="move-menu">
+            <div class="project-head">
+                <h3>move-menu</h3>
+                <span class="tag tag-stable active" data-lang="en">Works</span>
+                <span class="tag tag-stable" data-lang="uk">Працює</span>
+                <span class="tag tag-stable" data-lang="ru">Работает</span>
+                <span class="tag tag-target">Herdr v2</span>
+                <span class="tag tag-ver">Apache-2.0</span>
+            </div>
+            <p class="project-desc active" data-lang="en">Two more items in Herdr's terminal menu: move a terminal to a new space, or into another space or tab. The terminal keeps running; only the place where it shows changes. Pairs with berzerg.</p>
+            <p class="project-desc" data-lang="uk">Два нові пункти в меню термінала Herdr: перенести термінал у новий простір або в інший простір чи вкладку. Термінал працює далі, змінюється лише місце, де його видно. Добре поєднується з berzerg.</p>
+            <p class="project-desc" data-lang="ru">Два новых пункта в меню терминала Herdr: перенести терминал в новое пространство или в другое пространство или вкладку. Терминал продолжает работать, меняется только место, где его видно. Хорошо сочетается с berzerg.</p>
+            <img class="shot" src="res/side-projects/move-menu.webp" width="1009" height="450" alt="Herdr terminal menu with Move to a new space and Move to space items" loading="lazy">
+            <p class="links"><a class="link-btn" href="https://github.com/IvanLutsenko/herdr2-move-menu" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article>
+
+        <!-- prompt-nav -->
+        <article class="project" id="prompt-nav">
+            <div class="project-head">
+                <h3>Prompt Nav</h3>
+                <span class="tag tag-beta active" data-lang="en">Beta</span>
+                <span class="tag tag-beta" data-lang="uk">Бета</span>
+                <span class="tag tag-beta" data-lang="ru">Бета</span>
+                <span class="tag tag-ver">v0.1.0</span>
+                <span class="tag tag-target">herdr 0.9 + Herdr v2</span>
+                <span class="tag tag-ver">MIT</span>
+            </div>
+            <p class="project-desc active" data-lang="en">Long agent sessions are mostly scrolling back to “what did I ask there”. Prompt Nav lists the prompts you sent in a Claude Code or Codex pane, and Enter scrolls the pane back to the one you pick. It reads the agent's own session log, no hooks needed.</p>
+            <p class="project-desc" data-lang="uk">Довгі сесії з агентом — це переважно прокрутка назад до «що я там питав». Prompt Nav показує список промптів, надісланих у панель Claude Code чи Codex, а Enter прокручує панель до вибраного. Читає власний лог сесії агента, хуки не потрібні.</p>
+            <p class="project-desc" data-lang="ru">Длинные сессии с агентом — это в основном прокрутка назад к «что я там спрашивал». Prompt Nav показывает список промптов, отправленных в панель Claude Code или Codex, а Enter прокручивает панель к выбранному. Читает собственный лог сессии агента, хуки не нужны.</p>
+<pre><span class="p">$</span> <span class="k">herdr plugin install</span> IvanLutsenko/herdr-prompt-nav  <span class="c"># herdr 0.9</span></pre>
+            <img class="shot" src="res/side-projects/prompt-nav.webp" width="1400" height="761" alt="Prompt Nav popup listing five prompts over a Claude Code pane" loading="lazy">
+            <p class="links"><a class="link-btn" href="https://github.com/IvanLutsenko/herdr-prompt-nav" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article>
+
+        <!-- herdr lamp -->
+        <article class="project" id="herdr-lamp">
+            <div class="project-head">
+                <h3>herdr lamp</h3>
+                <span class="tag tag-beta active" data-lang="en">Home build</span>
+                <span class="tag tag-beta" data-lang="uk">Домашня збірка</span>
+                <span class="tag tag-beta" data-lang="ru">Домашняя сборка</span>
+                <span class="tag tag-target">Matter · TypeScript</span>
+            </div>
+            <p class="project-desc active" data-lang="en">A smart RGB bulb behind the monitor shows what my Herdr agents are doing. It pulses red when one waits for me, glows blue or magenta while they work, and turns green when the whole run is done. The Mac reads the agent states and passes them on; a home server drives the bulb over Matter.</p>
+            <p class="project-desc" data-lang="uk">Розумна RGB-лампа за монітором показує, чим зайняті мої агенти в Herdr. Пульсує червоним, коли хтось чекає на мене, світиться синім чи пурпурним, поки вони працюють, і стає зеленою, коли весь прогін завершено. Mac зчитує стани агентів і передає їх далі, а домашній сервер керує лампою через Matter.</p>
+            <p class="project-desc" data-lang="ru">Умная RGB-лампа за монитором показывает, чем заняты мои агенты в Herdr. Пульсирует красным, когда кто-то ждёт меня, светится синим или пурпурным, пока они работают, и становится зелёной, когда весь прогон закончен. Mac считывает состояния агентов и передаёт их дальше, а домашний сервер управляет лампой через Matter.</p>
+            <ul class="legend">
+                <li><span class="dot red" aria-hidden="true"></span><span data-lang="en" class="active">waits for you</span><span data-lang="uk">чекає на вас</span><span data-lang="ru">ждёт вас</span></li>
+                <li><span class="dot blue" aria-hidden="true"></span><span data-lang="en" class="active">working</span><span data-lang="uk">працюють</span><span data-lang="ru">работают</span></li>
+                <li><span class="dot magenta" aria-hidden="true"></span><span data-lang="en" class="active">working, some done</span><span data-lang="uk">працюють, частина вже готова</span><span data-lang="ru">работают, часть уже готова</span></li>
+                <li><span class="dot green" aria-hidden="true"></span><span data-lang="en" class="active">all done</span><span data-lang="uk">усе готово</span><span data-lang="ru">всё готово</span></li>
+            </ul>
+            <p class="note active" data-lang="en">Built for my own desk, so the code isn't public yet.</p>
+            <p class="note" data-lang="uk">Зроблено під мій власний стіл, тому код поки не відкритий.</p>
+            <p class="note" data-lang="ru">Сделано под мой собственный стол, поэтому код пока не открыт.</p>
+        </article>
+    </section>
+
+    <section class="band" id="meetups-and-home">
+        <div class="band-inner">
+        <h2 data-lang="en" class="active">For meetups and home</h2>
+        <h2 data-lang="uk">Для мітапів і дому</h2>
+        <h2 data-lang="ru">Для митапов и дома</h2>
+
+        <!-- Discord randomizer -->
+        <article class="project" id="discord-randomizer">
+            <div class="project-head">
+                <h3><span data-lang="en" class="active">Discord randomizer</span><span data-lang="uk">Discord-рандомайзер</span><span data-lang="ru">Discord-рандомайзер</span></h3>
+                <span class="tag tag-stable active" data-lang="en">Works</span>
+                <span class="tag tag-stable" data-lang="uk">Працює</span>
+                <span class="tag tag-stable" data-lang="ru">Работает</span>
+                <span class="tag tag-target">Discord · Python</span>
+            </div>
+            <p class="project-desc active" data-lang="en">Picks a random person from the voice channel you're in: who speaks next, who gets the prize at a meetup. Call /random, then press “Следующий” (Next) for one more. Nobody comes up twice until everyone has had a turn, then the history resets by itself. The bot speaks Russian.</p>
+            <p class="project-desc" data-lang="uk">Обирає випадкову людину з голосового каналу, у якому ви зараз: хто доповідає наступним, кому дістанеться приз на мітапі. Команда /random, далі кнопка «Следующий» — і бот обере ще когось. Ніхто не випаде двічі, поки черга не дійде до всіх, потім історія скидається сама. Бот відповідає російською.</p>
+            <p class="project-desc" data-lang="ru">Выбирает случайного человека из голосового канала, в котором вы сейчас: кто выступает следующим, кому достанется приз на митапе. Команда /random, дальше кнопка «Следующий» — и бот выберет ещё кого-то. Никто не выпадет дважды, пока очередь не дойдёт до всех, потом история сбрасывается сама.</p>
+            <p class="links">
+                <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot#как-поднять-своего-бота" target="_blank" rel="noopener"><span data-lang="en" class="active">Run your own ↗</span><span data-lang="uk">Запустити свого ↗</span><span data-lang="ru">Запустить своего ↗</span></a>
+                <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot" target="_blank" rel="noopener">GitHub ↗</a>
+            </p>
+        </article>
+
+        <!-- KidKiosk -->
+        <article class="project" id="kidkiosk">
+            <div class="project-head">
+                <h3>KidKiosk</h3>
+                <span class="tag tag-beta active" data-lang="en">Home build</span>
+                <span class="tag tag-beta" data-lang="uk">Домашня збірка</span>
+                <span class="tag tag-beta" data-lang="ru">Домашняя сборка</span>
+                <span class="tag tag-target">Android 9 · Kotlin</span>
+            </div>
+            <p class="project-desc active" data-lang="en">Turns a Hisense A6 into a child's phone: KidKiosk becomes the device owner and the home screen, and only the allowed apps are left. The list lives in a policy.json file, so I can change it without a new build.</p>
+            <p class="project-desc" data-lang="uk">Робить із Hisense A6 дитячий телефон: KidKiosk стає власником пристрою (device owner) і домашнім екраном, а із застосунків лишаються тільки дозволені. Їхній список лежить у файлі policy.json, тож змінити його можна без нової збірки.</p>
+            <p class="project-desc" data-lang="ru">Делает из Hisense A6 детский телефон: KidKiosk становится владельцем устройства (device owner) и домашним экраном, а из приложений остаются только разрешённые. Их список лежит в файле policy.json, так что менять его можно без новой сборки.</p>
+            <ul>
+                <li><span data-lang="en" class="active">Screen time comes in portions, say 30 minutes per three hours, with a warning five minutes before the end. The reader doesn't count, and a call isn't cut off.</span><span data-lang="uk">Екранний час порціями, наприклад 30 хвилин на три години, за п'ять хвилин до кінця — попередження. Читалка в ліміт не входить, а дзвінок не обривається.</span><span data-lang="ru">Экранное время порциями, например 30 минут на три часа, за пять минут до конца — предупреждение. Читалка в лимит не входит, а звонок не обрывается.</span></li>
+                <li><span data-lang="en" class="active">Quiet hours: every tile goes to sleep for the night.</span><span data-lang="uk">Тихі години: на ніч засинають усі плитки.</span><span data-lang="ru">Тихие часы: на ночь засыпают все плитки.</span></li>
+                <li><span data-lang="en" class="active">I change the settings through a Telegram bot; the phone picks them up once a day and checks the signature.</span><span data-lang="uk">Налаштування змінюю через Telegram-бота, телефон забирає їх раз на добу й перевіряє підпис.</span><span data-lang="ru">Настройки меняю через Telegram-бота, телефон забирает их раз в сутки и проверяет подпись.</span></li>
+                <li><span data-lang="en" class="active">Books and new versions of the app itself also arrive over the air, from the home server.</span><span data-lang="uk">Книжки й нові версії самого застосунку теж приходять по повітрю, з домашнього сервера.</span><span data-lang="ru">Книги и новые версии самого приложения тоже приезжают по воздуху, с домашнего сервера.</span></li>
+            </ul>
+            <img class="shot" src="res/side-projects/kidkiosk.webp" width="1400" height="860" alt="KidKiosk home screen mockup: app tiles with the time left, and the same screen during a break" loading="lazy">
+            <p class="note active" data-lang="en">Built for one child's phone, so the code is closed and the picture is a mockup.</p>
+            <p class="note" data-lang="uk">Зроблено під один дитячий телефон, тому код закритий, а на картинці макет.</p>
+            <p class="note" data-lang="ru">Сделано под один детский телефон, поэтому код закрыт, а на картинке макет.</p>
+        </article>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <p data-lang="en" class="active">&copy; 2026 Ivan Lutsenko · <a href="/">lutsenko.dev</a></p>
+        <p data-lang="uk">&copy; 2026 Іван Луценко · <a href="/">lutsenko.dev</a></p>
+        <p data-lang="ru">&copy; 2026 Иван Луценко · <a href="/">lutsenko.dev</a></p>
+    </footer>
+
+    <script>
+        // Language Switcher — same contract as index.html (shared localStorage key)
+        const LANGS = ['en', 'uk', 'ru'];
+        const langButtons = document.querySelectorAll('[data-lang-switch]');
+
+        setLanguage(document.documentElement.dataset.lang);
+
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const lang = button.getAttribute('data-lang-switch');
+                setLanguage(lang);
+                try { localStorage.setItem('preferredLanguage', lang); } catch (e) {} // site data blocked: choice lasts this page only
+            });
+        });
+
+        function setLanguage(lang) {
+            if (LANGS.indexOf(lang) < 0) lang = 'en';
+
+            document.documentElement.dataset.lang = lang;
+            document.documentElement.lang = lang;
+
+            langButtons.forEach(button => {
+                const isActive = button.getAttribute('data-lang-switch') === lang;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+        }
+    </script>
+</body>
+</html>
+
