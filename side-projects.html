@@ -12,14 +12,14 @@
             document.documentElement.dataset.lang = ['en', 'uk', 'ru'].indexOf(l) < 0 ? 'en' : l;
         })();
     </script>
-    <meta name="description" content="Side projects of Ivan Lutsenko: mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
+    <meta name="description" content="Side projects of Ivan Lutsenko: mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a Gomoku game.">
     <meta name="keywords" content="Herdr mods, herdr plugin, Matter lamp, Discord random picker, Ivan Lutsenko">
     <meta name="author" content="Ivan Lutsenko">
     <link rel="canonical" href="https://lutsenko.dev/side-projects">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Side projects — Ivan Lutsenko">
-    <meta property="og:description" content="Mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
+    <meta property="og:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a Gomoku game.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lutsenko.dev/side-projects">
     <meta property="og:image" content="https://lutsenko.dev/res/1000094492.jpg">
@@ -29,7 +29,7 @@
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Side projects — Ivan Lutsenko">
-    <meta name="twitter:description" content="Mods and a status lamp for the Herdr agent app and a Discord bot that picks the next speaker.">
+    <meta name="twitter:description" content="Mods and a status lamp for the Herdr agent app, a Discord bot that picks the next speaker and a Gomoku game.">
     <meta name="twitter:image" content="https://lutsenko.dev/res/1000094492.jpg">
 
     <title>Side projects — Ivan Lutsenko</title>
@@ -294,9 +294,9 @@
         <p class="cmd" aria-hidden="true"><b>ls ~/side-projects</b></p>
         <h1><span data-lang="en" class="active">Side projects</span><span data-lang="uk">Саморобки</span><span data-lang="ru">Поделки</span></h1>
 
-        <p data-lang="en" class="active">Things I build outside work — for the tools I use every day and for meetups: mods for the Herdr agent app, a desk lamp that shows what my agents are up to and a Discord bot that picks the next speaker.</p>
-        <p data-lang="uk">Те, що я роблю поза роботою — для інструментів, якими користуюсь щодня, і для мітапів: моди для агентського застосунку Herdr, лампа на столі, що показує, чим зайняті мої агенти, і Discord-бот, який обирає наступного доповідача.</p>
-        <p data-lang="ru">То, что я делаю вне работы — для инструментов, которыми пользуюсь каждый день, и для митапов: моды для агентского приложения Herdr, лампа на столе, которая показывает, чем заняты мои агенты, и Discord-бот, который выбирает следующего докладчика.</p>
+        <p data-lang="en" class="active">Things I build outside work — for the tools I use every day, for meetups and just for fun: mods for the Herdr agent app, a desk lamp that shows what my agents are up to, a Discord bot that picks the next speaker and a Gomoku game in the browser.</p>
+        <p data-lang="uk">Те, що я роблю поза роботою — для інструментів, якими користуюсь щодня, для мітапів і просто для себе: моди для агентського застосунку Herdr, лампа на столі, що показує, чим зайняті мої агенти, Discord-бот, який обирає наступного доповідача, і гомоку в браузері.</p>
+        <p data-lang="ru">То, что я делаю вне работы — для инструментов, которыми пользуюсь каждый день, для митапов и просто для себя: моды для агентского приложения Herdr, лампа на столе, которая показывает, чем заняты мои агенты, Discord-бот, который выбирает следующего докладчика, и гомоку в браузере.</p>
 
         <p class="cta">
             <a class="btn" href="#herdr">
@@ -422,6 +422,22 @@
                 <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot#run-your-own-bot" target="_blank" rel="noopener"><span data-lang="en" class="active">Run your own ↗</span><span data-lang="uk">Запустити свого ↗</span><span data-lang="ru">Запустить своего ↗</span></a>
                 <a class="link-btn" href="https://github.com/IvanLutsenko/discord-random-bot" target="_blank" rel="noopener">GitHub ↗</a>
             </p>
+        </article>
+
+        <!-- Gomoku -->
+        <article class="project" id="gomoku">
+            <div class="project-head">
+                <h3>Gomoku</h3>
+                <span class="tag tag-stable active" data-lang="en">Works</span>
+                <span class="tag tag-stable" data-lang="uk">Працює</span>
+                <span class="tag tag-stable" data-lang="ru">Работает</span>
+                <span class="tag tag-target">KorGE · Kotlin</span>
+            </div>
+            <p class="project-desc active" data-lang="en">A browser demo of a mobile game. Five stones in a row on a 15×15 board. Play against the AI on one of three levels or with a friend on the same screen, by classic rules or with the renju restrictions for black. Built in Kotlin on KorGE and styled after kintsugi: the winning row fills with gold, like a mended crack. The interface is in Russian.</p>
+            <p class="project-desc" data-lang="uk">Демо мобільної гри в браузері. П'ять каменів у ряд на дошці 15×15. Проти AI трьох рівнів або вдвох за одним екраном, за класичними правилами чи із заборонами рендзю для чорних. Зроблено на Kotlin і KorGE, оформлення за мотивами кінцуґі: переможний ряд заповнюється золотом, як тріщина в кераміці. Інтерфейс російською.</p>
+            <p class="project-desc" data-lang="ru">Демо мобильной игры в браузере. Пять камней в ряд на доске 15×15. Против AI трёх уровней или вдвоём за одним экраном, по классическим правилам или с запретами рэндзю для чёрных. Сделано на Kotlin и KorGE, оформление по мотивам кинцуги: победный ряд заполняется золотом, как трещина в керамике.</p>
+            <img class="shot" src="res/side-projects/gomoku.webp" width="1400" height="880" alt="Gomoku on three screens: the menu, a finished game with a gold line through the winning row, and the victory screen in the dark theme" loading="lazy">
+            <p class="links"><a class="link-btn" href="https://gomoku.lutsenko.dev" target="_blank" rel="noopener"><span data-lang="en" class="active">Play ↗</span><span data-lang="uk">Грати ↗</span><span data-lang="ru">Играть ↗</span></a></p>
         </article>
         </div>
     </section>
