@@ -217,6 +217,13 @@
         .plugin-list a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line-dark); transition: color 0.2s, padding 0.25s; }
         .plugin-list .tag-ver { color: rgba(253, 246, 227, 0.45); }
         .plugin-list a:hover { color: var(--mint); padding-left: 6px; }
+        /* Side projects: two groups like directories; side by side once the list fits three columns */
+        .dir { font-family: var(--mono); font-size: 0.92rem; color: var(--mint); margin-top: 18px; }
+        .dir + .plugin-list { margin-top: 2px; }
+        @media (min-width: 64em) {
+            .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
+            .dirs > :first-child { grid-column: span 2; }
+        }
         .term-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-family: var(--mono); font-size: 0.9rem; }
         .term-links a { color: var(--mint); }
         .term-links a:hover { text-decoration: underline; }
@@ -688,16 +695,25 @@
 
             <div class="term">
                 <p class="cmd" aria-hidden="true"><b>ls ~/side-projects</b></p>
-                <ul class="plugin-list">
-                    <li><a href="side-projects.html#berzerg">berzerg <span class="tag tag-ver"><span data-lang="en" class="active">sidebar</span><span data-lang="uk">бокова панель</span><span data-lang="ru">боковая панель</span></span></a></li>
-                    <li><a href="side-projects.html#move-menu">move-menu <span class="tag tag-ver"><span data-lang="en" class="active">terminal menu</span><span data-lang="uk">меню термінала</span><span data-lang="ru">меню терминала</span></span></a></li>
-                    <li><a href="side-projects.html#prompt-nav">Prompt Nav <span class="tag tag-ver"><span data-lang="en" class="active">prompt list</span><span data-lang="uk">список промптів</span><span data-lang="ru">список промптов</span></span></a></li>
-                    <li><a href="side-projects.html#herdr-lamp">herdr lamp <span class="tag tag-ver"><span data-lang="en" class="active">status lamp</span><span data-lang="uk">лампа статусу</span><span data-lang="ru">лампа статуса</span></span></a></li>
-                    <li><a href="side-projects.html#discord-randomizer"><span data-lang="en" class="active">Discord randomizer</span><span data-lang="uk">Discord-рандомайзер</span><span data-lang="ru">Discord-рандомайзер</span> <span class="tag tag-ver"><span data-lang="en" class="active">bot</span><span data-lang="uk">бот</span><span data-lang="ru">бот</span></span></a></li>
-                </ul>
+                <div class="dirs">
+                    <div>
+                        <p class="dir">herdr/</p>
+                        <ul class="plugin-list">
+                            <li><a href="side-projects.html#berzerg">berzerg <span class="tag tag-ver"><span data-lang="en" class="active">sidebar</span><span data-lang="uk">бокова панель</span><span data-lang="ru">боковая панель</span></span></a></li>
+                            <li><a href="side-projects.html#move-menu">move-menu <span class="tag tag-ver"><span data-lang="en" class="active">terminal menu</span><span data-lang="uk">меню термінала</span><span data-lang="ru">меню терминала</span></span></a></li>
+                            <li><a href="side-projects.html#prompt-nav">Prompt Nav <span class="tag tag-ver"><span data-lang="en" class="active">prompt list</span><span data-lang="uk">список промптів</span><span data-lang="ru">список промптов</span></span></a></li>
+                            <li><a href="side-projects.html#herdr-lamp">herdr lamp <span class="tag tag-ver"><span data-lang="en" class="active">status lamp</span><span data-lang="uk">лампа статусу</span><span data-lang="ru">лампа статуса</span></span></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="dir"><span data-lang="en" class="active">other/</span><span data-lang="uk">інше/</span><span data-lang="ru">прочее/</span></p>
+                        <ul class="plugin-list">
+                            <li><a href="side-projects.html#discord-randomizer"><span data-lang="en" class="active">Discord randomizer</span><span data-lang="uk">Discord-рандомайзер</span><span data-lang="ru">Discord-рандомайзер</span> <span class="tag tag-ver"><span data-lang="en" class="active">bot</span><span data-lang="uk">бот</span><span data-lang="ru">бот</span></span></a></li>
+                        </ul>
+                    </div>
+                </div>
                 <div class="term-links">
                     <a href="side-projects.html">→ <span data-lang="en" class="active">descriptions and links</span><span data-lang="uk">опис і посилання</span><span data-lang="ru">описания и ссылки</span></a>
-                    <a href="https://github.com/IvanLutsenko" target="_blank" rel="noopener">→ GitHub</a>
                 </div>
             </div>
         </div>
